@@ -13,7 +13,20 @@ LINE = (
 )
 
 
+MAX_CHARS = 200
+
+
+def validate(line):
+    if not line or not line.strip():
+        raise SystemExit("entry line must not be blank")
+    if "\n" in line or "\r" in line:
+        raise SystemExit("entry line must be a single line")
+    if len(line) > MAX_CHARS:
+        raise SystemExit(f"entry line is {len(line)} chars, over the {MAX_CHARS}-char gate")
+
+
 def main():
+    validate(LINE)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
