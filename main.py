@@ -1,37 +1,34 @@
 #!/usr/bin/env python3
-"""One bold line: a crypto and AI prediction for 2027.
+"""One Bold Line: Crypto and AI Predictions for 2027.
 
-Writes the prediction to /output/entry.txt.
-Pure standard library, deterministic, no input read.
+Writes a single bold, checkable prediction about crypto and AI in 2027
+to /output/entry.txt. Pure standard library, deterministic, no network.
 """
 
 import os
 
-LINE = (
-    "By December 2027, AI agents paying each other in stablecoins "
-    "will move more on-chain volume than every human retail trader combined."
+ENTRY = (
+    "By December 2027, an autonomous AI agent will execute a single "
+    "on-chain trade larger than $1 billion with no human signing, "
+    "approving, or watching it."
 )
 
-
-MAX_CHARS = 200
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def validate(line):
     if not line or not line.strip():
-        raise SystemExit("entry line must not be blank")
-    if "\n" in line or "\r" in line:
-        raise SystemExit("entry line must be a single line")
-    if len(line) > MAX_CHARS:
-        raise SystemExit(f"entry line is {len(line)} chars, over the {MAX_CHARS}-char gate")
+        raise ValueError("entry must not be blank")
+    if len(line) > 200:
+        raise ValueError("entry must be at most 200 characters")
+    return line
 
 
 def main():
-    validate(LINE)
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    out_path = os.path.join(out_dir, "entry.txt")
-    with open(out_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(LINE + "\n")
+    validate(ENTRY)
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+        f.write(ENTRY + "\n")
 
 
 if __name__ == "__main__":
