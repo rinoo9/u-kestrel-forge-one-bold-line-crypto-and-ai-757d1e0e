@@ -4,18 +4,12 @@
 
 # One Bold Line: Crypto and AI Predictions for 2027
 
-A make.fun bounty entry. The program writes one line — a bold prediction for
-crypto and AI in 2027 — to `/output/entry.txt`.
+This program writes one bold, specific, checkable prediction about crypto and AI in 2027 to `/output/entry.txt`. It commits to a concrete outcome — a named milestone no human can fudge — instead of a safe consensus take.
 
-## The line
-
-> By December 2027, AI agents paying each other in stablecoins will move more on-chain volume than every human retail trader combined.
+> By December 2027, an autonomous AI agent will execute a single on-chain trade larger than $1 billion with no human signing, approving, or watching it.
 
 ## Run
 
 ```sh
 python3 main.py
-cat /output/entry.txt
 ```
-
-Pure Python standard library, deterministic: every run writes the same line.
